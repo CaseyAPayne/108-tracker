@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>108 Tracker</title>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0b0f19">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+        <div class="date-display" id="standard-date">February 28, 2026</div>
+
+        <div class="ring-container">
+            <svg class="progress-ring" width="300" height="300">
+                <circle class="ring-track" cx="150" cy="150" r="130"></circle>
+                <circle class="ring-fill" id="progress-line" cx="150" cy="150" r="130"></circle>
+            </svg>
+
+            <div class="ring-data">
+                <div class="cycle-label" id="cycle-number">Cycle 22</div>
+                <div class="day-number" id="day-number">59</div>
+                <div class="phase-label" id="phase-label">Day of 108</div>
+            </div>
+        </div>
+        
+        <div class="status-message" id="status-message">Action Phase</div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

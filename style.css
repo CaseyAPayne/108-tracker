@@ -1,0 +1,121 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #0b0f19; /* Deep space background */
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.dashboard {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.date-display {
+    font-size: 1.2rem;
+    color: #8892b0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- THE SVG RING --- */
+.ring-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* Rotates the circle so the fill starts at 12 o'clock instead of 3 o'clock */
+    transform: rotate(-90deg); 
+}
+
+circle {
+    fill: transparent;
+    stroke-width: 12;
+    stroke-linecap: round;
+}
+
+.ring-track {
+    stroke: #1e293b; /* Dark track */
+}
+
+.ring-fill {
+    stroke: #00f2fe; /* Action mode default color */
+    /* 2 * pi * 130 (radius) = 816. This is the exact circumference! */
+    stroke-dasharray: 816; 
+    stroke-dashoffset: 816; /* Start completely empty */
+    transition: stroke-dashoffset 1.5s ease-in-out, stroke 1s ease;
+    filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.4));
+}
+
+/* --- THE INNER DATA --- */
+.ring-data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.cycle-label {
+    font-size: 1.2rem;
+    color: #8892b0;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.day-number {
+    font-size: 5.5rem;
+    font-weight: 200;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.phase-label {
+    font-size: 1rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-message {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #00f2fe;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 1s ease;
+}
+
+/* --- REFLECTION MODE THEME --- */
+/* JavaScript will apply this class to the body when it's time to rest */
+body.reflection-mode .ring-fill {
+    stroke: #f59e0b; /* Temple Gold */
+    filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.4));
+}
+body.reflection-mode .status-message {
+    color: #f59e0b;
+}
+/* Shrink the number slightly only when displaying the 11/12 format */
+body.reflection-mode .day-number {
+    font-size: 3.5rem; 
+}
